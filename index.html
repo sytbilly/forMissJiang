@@ -1,0 +1,125 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2869
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="zh-CN">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>\uc0\u23453 \u23453 \u19987 \u23646 \u25277 \u22870 \u31665  \u55356 \u57217 </title>\
+    <style>\
+        body \{\
+            background-color: #ffe6e6;\
+            display: flex;\
+            flex-direction: column;\
+            align-items: center;\
+            justify-content: center;\
+            height: 100vh;\
+            margin: 0;\
+            font-family: 'Microsoft YaHei', sans-serif;\
+        \}\
+        h1 \{ color: #ff4d4d; margin-bottom: 50px; \}\
+        .box \{\
+            font-size: 100px;\
+            cursor: pointer;\
+            transition: transform 0.2s;\
+        \}\
+        .box:hover \{ transform: scale(1.1); \}\
+        .shake \{ animation: shake 0.5s infinite; \}\
+        @keyframes shake \{\
+            0% \{ transform: translate(1px, 1px) rotate(0deg); \}\
+            10% \{ transform: translate(-1px, -2px) rotate(-1deg); \}\
+            20% \{ transform: translate(-3px, 0px) rotate(1deg); \}\
+            30% \{ transform: translate(3px, 2px) rotate(0deg); \}\
+            40% \{ transform: translate(1px, -1px) rotate(1deg); \}\
+            50% \{ transform: translate(-1px, 2px) rotate(-1deg); \}\
+            60% \{ transform: translate(-3px, 1px) rotate(0deg); \}\
+            70% \{ transform: translate(3px, 1px) rotate(-1deg); \}\
+            80% \{ transform: translate(-1px, -1px) rotate(1deg); \}\
+            90% \{ transform: translate(1px, 2px) rotate(0deg); \}\
+            100% \{ transform: translate(1px, -2px) rotate(-1deg); \}\
+        \}\
+        .result \{\
+            display: none;\
+            margin-top: 30px;\
+            padding: 20px 40px;\
+            background: white;\
+            border-radius: 20px;\
+            box-shadow: 0 4px 15px rgba(255,0,0,0.2);\
+            font-size: 24px;\
+            color: #e60000;\
+            font-weight: bold;\
+            text-align: center;\
+        \}\
+        .btn \{\
+            margin-top: 20px;\
+            padding: 10px 20px;\
+            background-color: #ff4d4d;\
+            color: white;\
+            border: none;\
+            border-radius: 10px;\
+            cursor: pointer;\
+            display: none;\
+        \}\
+    </style>\
+</head>\
+<body>\
+\
+    <h1>\uc0\u10024  \u19987 \u23646 \u25277 \u22870 \u31665  \u10024 </h1>\
+    <div class="box" id="box" onclick="drawPrize()">\uc0\u55356 \u57217 </div>\
+    <div class="result" id="result"></div>\
+    <button class="btn" id="resetBtn" onclick="reset()">\uc0\u20877 \u25277 \u19968 \u27425 </button>\
+\
+    <script>\
+        // \uc0\u22312 \u36825 \u37324 \u20462 \u25913 \u20320 \u30340 \u22870 \u21697 \u27744 \u65281 \
+        const prizes = [\
+            "\uc0\u22823 \u39184 \u19968 \u39039  \u55356 \u57172 ",\
+            "\uc0\u20813 \u29983 \u27668 \u21048 \u19968 \u24352  \u55357 \u56444 ",\
+            "\uc0\u28165 \u31354 \u36141 \u29289 \u36710 \u19968 \u20214  \u55357 \u57042 ",\
+            "\uc0\u24102 \u20320 \u20986 \u21435 \u29609 \u19968 \u22825  \u55356 \u57250 ",\
+            "\uc0\u24494 \u20449 \u32418 \u21253 52\u20803  \u55358 \u56807 ",\
+            "\uc0\u20840 \u36523 \u25353 \u25705 20\u20998 \u38047  \u55357 \u56454 \u8205 \u9792 \u65039 ",\
+            "\uc0\u25265 \u25265 \u20146 \u20146 \u20030 \u39640 \u39640  \u55357 \u56856 "\
+        ];\
+\
+        function drawPrize() \{\
+            const box = document.getElementById('box');\
+            const resultDiv = document.getElementById('result');\
+            const resetBtn = document.getElementById('resetBtn');\
+            \
+            // \uc0\u36991 \u20813 \u37325 \u22797 \u28857 \u20987 \
+            if(box.classList.contains('shake')) return;\
+\
+            // \uc0\u38544 \u34255 \u19978 \u19968 \u27425 \u30340 \u32467 \u26524 \
+            resultDiv.style.display = 'none';\
+            resetBtn.style.display = 'none';\
+\
+            // \uc0\u30418 \u23376 \u24320 \u22987 \u25671 \u26179 \
+            box.classList.add('shake');\
+\
+            // \uc0\u27169 \u25311 \u25277 \u22870 \u26102 \u38388 \u65288 2\u31186 \u21518 \u20986 \u32467 \u26524 \u65289 \
+            setTimeout(() => \{\
+                box.classList.remove('shake');\
+                \
+                // \uc0\u38543 \u26426 \u25277 \u21462 \u22870 \u21697 \
+                const randomIndex = Math.floor(Math.random() * prizes.length);\
+                const prize = prizes[randomIndex];\
+\
+                // \uc0\u26174 \u31034 \u32467 \u26524 \
+                resultDiv.innerHTML = "\uc0\u24685 \u21916 \u23453 \u23453 \u25277 \u20013 \u65306 <br><br>\u55356 \u57225  " + prize + " \u55356 \u57225 ";\
+                resultDiv.style.display = 'block';\
+                resetBtn.style.display = 'block';\
+            \}, 1500);\
+        \}\
+\
+        function reset() \{\
+            document.getElementById('result').style.display = 'none';\
+            document.getElementById('resetBtn').style.display = 'none';\
+        \}\
+    </script>\
+</body>\
+</html>}
